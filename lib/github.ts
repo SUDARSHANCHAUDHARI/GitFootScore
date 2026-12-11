@@ -171,6 +171,10 @@ async function fetchRich(login: string, ageYears: number, userToken?: string | n
 
 export async function fetchProfile(username: string, userToken?: string | null): Promise<Profile> {
   const login = username.trim().replace(/^@/, "");
+  // Reject anything that isn't a GitHub login so "." / ".." can't walk the API path
+  // with the server's pooled token. Loose on hyphens to keep legacy logins.
+  if (!/^[a-z\d][a-z\d-]{0,38}$/i.test(login))
+    throw new ScoutError("notfound", "No GitHub user by that name.");
   const user = await rest<GhUser>(`/users/${encodeURIComponent(login)}`, login, userToken);
   const repos = await rest<GhRepo[]>(
     `/users/${encodeURIComponent(login)}/repos?per_page=100&sort=pushed`,
