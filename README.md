@@ -5,7 +5,7 @@
 GitFootScore scouts a developer's public GitHub activity and prints an EA-style
 player card: six attributes, an overall rating, a pitch position and a tier.
 
-**Live at [gitfootscore.web.sudarshantechlabs.com](https://gitfootscore.web.sudarshantechlabs.com)** —
+**Live at [gitfootscore-web.sudarshantechlabs.com](https://gitfootscore-web.sudarshantechlabs.com)** —
 enter a username, or open `/u?username=<login>` directly.
 
 > Note: the previous embeddable `/<username>.png` card image and per-user
@@ -150,7 +150,7 @@ pnpm test
 Served by the shared `web-sites` Cloudflare Worker: static export (`npx next build` → `out`) plus a
 Pages Function at `functions/api/card/[username].ts`, compiled into the Worker.
 A push to `main` does not deploy: after a change, redeploy from the `stl-edge` repo. Live at
-`gitfootscore.web.sudarshantechlabs.com`.
+`gitfootscore-web.sudarshantechlabs.com`.
 
 ---
 
